@@ -20,3 +20,24 @@ async def test_base_fetcher_fetch():
     articles = await fetcher.fetch()
     assert len(articles) == 1
     assert articles[0].source == "mock"
+
+
+from src.fetchers.hackernews import HackerNewsFetcher
+
+@pytest.mark.asyncio
+async def test_hackernews_fetcher_parse():
+    fetcher = HackerNewsFetcher({"ai_keywords": ["AI", "LLM"]})
+    # 测试解析逻辑
+    story = {
+        "id": 123,
+        "title": "New AI Model Released",
+        "url": "https://example.com/ai",
+        "score": 100,
+        "descendants": 50,
+        "time": 1707350400
+    }
+    article = fetcher._parse_story(story)
+    assert article is not None
+    assert article.title == "New AI Model Released"
+    assert article.likes == 100
+    assert article.comments == 50
