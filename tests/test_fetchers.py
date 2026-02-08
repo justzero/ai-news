@@ -58,3 +58,19 @@ def test_rss_parse_entry():
     article = fetcher._parse_entry(entry, "Test Feed", "en")
     assert article.title == "AI News"
     assert article.source == "Test Feed"
+
+
+from src.fetchers.reddit import RedditFetcher
+
+def test_reddit_parse_post():
+    fetcher = RedditFetcher({"subreddits": ["MachineLearning"]})
+    post = {
+        "title": "New paper on transformers",
+        "url": "https://arxiv.org/paper",
+        "score": 500,
+        "num_comments": 100,
+        "created_utc": 1707350400
+    }
+    article = fetcher._parse_post(post, "MachineLearning")
+    assert article.likes == 500
+    assert article.source == "Reddit/MachineLearning"
