@@ -33,3 +33,31 @@ def test_older_articles_score_lower():
     new_score = calculate_score(new_article)
     old_score = calculate_score(old_article)
     assert new_score > old_score
+
+
+from src.processor.dedup import deduplicate
+
+def test_deduplicate_by_url():
+    articles = [
+        Article(id=None, source="A", title="Title 1", url="https://same.com",
+                summary=None, ai_summary=None, likes=10, comments=5, score=1,
+                lang="en", published_at=None, fetched_at=None),
+        Article(id=None, source="B", title="Title 2", url="https://same.com",
+                summary=None, ai_summary=None, likes=20, comments=10, score=2,
+                lang="en", published_at=None, fetched_at=None),
+    ]
+    result = deduplicate(articles)
+    assert len(result) == 1
+    assert result[0].likes == 20  # 保留分数高的
+
+def test_deduplicate_by_similar_title():
+    articles = [
+        Article(id=None, source="A", title="OpenAI releases GPT-5", url="https://a.com",
+                summary=None, ai_summary=None, likes=10, comments=5, score=1,
+                lang="en", published_at=None, fetched_at=None),
+        Article(id=None, source="B", title="OpenAI Releases GPT-5!", url="https://b.com",
+                summary=None, ai_summary=None, likes=20, comments=10, score=2,
+                lang="en", published_at=None, fetched_at=None),
+    ]
+    result = deduplicate(articles)
+    assert len(result) == 1
