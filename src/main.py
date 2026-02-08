@@ -106,7 +106,7 @@ class AINewsAgent:
     async def evening_push(self):
         await self.push_news("evening")
 
-    def run(self):
+    async def run_async(self):
         scheduler = NewsScheduler(self.config.get("schedule", {}))
 
         fetch_interval = self.config.get("schedule", {}).get("fetch_interval_hours", 2)
@@ -118,17 +118,22 @@ class AINewsAgent:
         print("AI News Agent started. Press Ctrl+C to exit.")
 
         # 启动时先执行一次抓取
-        asyncio.get_event_loop().run_until_complete(self.fetch_all())
+        await self.fetch_all()
 
+        # 保持运行
         try:
-            asyncio.get_event_loop().run_forever()
-        except KeyboardInterrupt:
+            while True:
+                await asyncio.sleep(1)
+        except asyncio.CancelledError:
             scheduler.shutdown()
             print("Agent stopped.")
 
 def main():
     agent = AINewsAgent()
-    agent.run()
+    try:
+        asyncio.run(agent.run_async())
+    except KeyboardInterrupt:
+        print("Agent stopped.")
 
 if __name__ == "__main__":
     main()
