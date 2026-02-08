@@ -6,9 +6,16 @@ class Summarizer:
         self.provider = config.get("provider", "anthropic")
         self.api_key = config.get("api_key")
         self.model = config.get("model", "claude-haiku-4-5-20251001")
+        self.base_url = config.get("base_url")  # 自定义 API 地址
 
         if self.provider == "anthropic":
-            self.client = anthropic.AsyncAnthropic(api_key=self.api_key)
+            if self.base_url:
+                self.client = anthropic.AsyncAnthropic(
+                    api_key=self.api_key,
+                    base_url=self.base_url
+                )
+            else:
+                self.client = anthropic.AsyncAnthropic(api_key=self.api_key)
 
     async def summarize(self, content: str, lang: str = "en") -> Optional[str]:
         if not content or len(content) < 50:

@@ -7,6 +7,7 @@ llm:
   provider: "anthropic"
   api_key: "YOUR_API_KEY"
   model: "claude-haiku-4-5-20251001"
+  # base_url: "https://your-proxy.com/v1"  # 可选：自定义 API 地址
 
 schedule:
   morning: "08:00"
