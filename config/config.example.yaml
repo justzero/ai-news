@@ -1,0 +1,57 @@
+feishu:
+  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK"
+  app_id: ""
+  app_secret: ""
+
+llm:
+  provider: "anthropic"
+  api_key: "YOUR_API_KEY"
+  model: "claude-haiku-4-5-20251001"
+
+schedule:
+  morning: "08:00"
+  evening: "20:00"
+  timezone: "Asia/Shanghai"
+  fetch_interval_hours: 2
+
+content:
+  min_articles: 10
+  max_articles: 30
+  major_event_keywords:
+    - "GPT-5"
+    - "Claude 4"
+    - "Gemini 2"
+
+sources:
+  hackernews:
+    enabled: true
+    ai_keywords:
+      - "AI"
+      - "LLM"
+      - "GPT"
+      - "Claude"
+      - "machine learning"
+      - "neural"
+  reddit:
+    enabled: true
+    subreddits:
+      - "MachineLearning"
+      - "artificial"
+  rss:
+    enabled: true
+    feeds:
+      - name: "机器之心"
+        url: "https://www.jiqizhixin.com/rss"
+        lang: "zh"
+      - name: "量子位"
+        url: "https://www.qbitai.com/feed"
+        lang: "zh"
+      - name: "TechCrunch AI"
+        url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+        lang: "en"
+      - name: "The Verge AI"
+        url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        lang: "en"
+      - name: "OpenAI Blog"
+        url: "https://openai.com/blog/rss/"
+        lang: "en"
