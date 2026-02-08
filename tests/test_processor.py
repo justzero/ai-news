@@ -61,3 +61,22 @@ def test_deduplicate_by_similar_title():
     ]
     result = deduplicate(articles)
     assert len(result) == 1
+
+
+from unittest.mock import AsyncMock, patch, MagicMock
+from src.processor.summarizer import Summarizer
+
+@pytest.mark.asyncio
+async def test_summarizer_generates_chinese_summary():
+    mock_response = MagicMock()
+    mock_response.content = [MagicMock(text="这是一篇关于 AI 的文章摘要")]
+
+    with patch('src.processor.summarizer.anthropic.AsyncAnthropic') as mock_client:
+        mock_client.return_value.messages.create = AsyncMock(return_value=mock_response)
+
+        summarizer = Summarizer({"provider": "anthropic", "api_key": "test", "model": "claude-haiku-4-5-20251001"})
+        long_content = "This is a comprehensive article about AI advancements in 2026. The field has seen remarkable progress."
+        summary = await summarizer.summarize(long_content, "en")
+
+        assert summary is not None
+        assert len(summary) > 0
