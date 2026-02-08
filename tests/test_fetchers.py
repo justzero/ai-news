@@ -41,3 +41,20 @@ async def test_hackernews_fetcher_parse():
     assert article.title == "New AI Model Released"
     assert article.likes == 100
     assert article.comments == 50
+
+
+from src.fetchers.rss import RSSFetcher
+
+def test_rss_parse_entry():
+    fetcher = RSSFetcher({
+        "feeds": [{"name": "Test", "url": "https://test.com/rss", "lang": "en"}]
+    })
+    entry = {
+        "title": "AI News",
+        "link": "https://test.com/article",
+        "summary": "Summary text",
+        "published_parsed": (2026, 2, 8, 10, 0, 0, 0, 0, 0)
+    }
+    article = fetcher._parse_entry(entry, "Test Feed", "en")
+    assert article.title == "AI News"
+    assert article.source == "Test Feed"
